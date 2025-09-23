@@ -10,14 +10,14 @@ app.use(cors());
 
 // Connect to MongoDB
 connectDB();
-
+// User Routes
+const userRoutes = require("./routes/userRoutes");
+app.use("/api/users", userRoutes);
 // Health Check Route
 app.get("/", (req, res) => {
   res.send("API is running...");
 });
-// User Routes
-const userRoutes = require("./routes/userRoutes");
-app.use("api/users", userRoutes);
+
 
 // Start Server
 const PORT = 5000;
