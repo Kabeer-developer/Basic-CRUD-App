@@ -12,4 +12,36 @@ const createUser = async (req,res) => {
         res.status(400).json({message: error.message});
     }
 }
-module.exports = { createUser };
+
+const getUsers = async (req,res) => {
+    try{
+        const users = await User.find();
+        res.json(users);
+    }
+    catch (error) {
+        res.status(500).json({message: error.message});
+    }
+}
+
+const updateUser = async (req,res) => {
+    try{
+        const {id} = req.params;
+        const updateUser = await User.findByIdAndUpdate(id , req.body, {new:true});
+        res.json(updateUser);
+    }
+    catch (error) {
+        res.status(400).json({message: error.message});
+    }
+}
+
+const deleteUser = async (req,res) => {
+    try {
+        const {id} = req.params;
+        await User.findByIdAndDelete(id);
+        res.json({message: "User deleted successfully"});
+    }
+    catch (error) {
+        res.status(500).json({message: error.message});
+    }
+}
+module.exports = { createUser, getUsers, updateUser, deleteUser};
